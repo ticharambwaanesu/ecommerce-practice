@@ -1,7 +1,7 @@
 import React from 'react';
 import './cart-item.styles.sass';
 
-const CartItem = ({ item }) => {
+const CartItem = React.memo(({ item }) => {
     if (!item) return null;
     const { imageUrl, name, price, quantity } = item;
 
@@ -14,6 +14,6 @@ const CartItem = ({ item }) => {
             </div>
         </div>
     );
-};
+});
 
 export default CartItem;

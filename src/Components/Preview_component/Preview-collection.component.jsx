@@ -2,7 +2,7 @@ import React from "react";
 import CollectionItem from "../collection-iterm/collection-iterm.component.jsx";
 import "./Preview-collection.styles.css";
 
- const PreviewCollection = ({ title, items }) => {
+ const PreviewCollection = React.memo(({ title, items }) => {
     return (
     <div className="preview-collection">
         <h1 className="title">{title.toUpperCase()}</h1>
@@ -13,7 +13,8 @@ import "./Preview-collection.styles.css";
         </div>
     </div>
     );
- }; 
+ }); 
 
 export default PreviewCollection;
+
 

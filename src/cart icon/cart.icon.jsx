@@ -1,6 +1,8 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { toggleCartHidden } from '../redux/cart/cart-actions';
+import { selectCartItemsCount } from '../redux/cart/selectors/cart.selector';
+import { createStructuredSelector } from 'reselect';
 import './cart.icon.sass';
 
 const CartIcon = ({ itemCount, toggleCartHidden }) => (
@@ -17,8 +19,8 @@ const CartIcon = ({ itemCount, toggleCartHidden }) => (
     </div>
 );
 
-const mapStateToProps = state => ({
-    itemCount: state.cart.cartItems.reduce((acc, item) => acc + item.quantity, 0)
+const mapStateToProps = createStructuredSelector({
+    itemCount: selectCartItemsCount
 });
 
 const mapDispatchToProps = dispatch => ({

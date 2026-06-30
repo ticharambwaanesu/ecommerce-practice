@@ -6,10 +6,16 @@ const persistedState = loadState();
 
 const store = createStore(rootReducer, persistedState);
 
+// Throttle sessionStorage writes to avoid redundant serialization on rapid actions
+let throttleTimer = null;
 store.subscribe(() => {
-    saveState({
-        cart: store.getState().cart
-    });
+    if (throttleTimer) return;
+    throttleTimer = setTimeout(() => {
+        saveState({
+            cart: store.getState().cart
+        });
+        throttleTimer = null;
+    }, 1000);
 });
 
 export default store;
