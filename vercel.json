@@ -1,4 +1,11 @@
 {
+  "services": {
+    "web": {
+      "root": ".",
+      "framework": "create-react-app",
+      "entrypoint": "."
+    }
+  },
   "headers": [
     {
       "source": "/static/(.*)",
@@ -13,7 +20,10 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": {
+        "type": "service",
+        "service": "web"
+      }
     }
   ]
 }
